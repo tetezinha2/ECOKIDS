@@ -1,1 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco Kids</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
+    <section id="tela-home" class="tela ativa">
+        <header class="navbar">
+            <span class="logo-txt">Eco kids</span>
+            <div class="nav-buttons">
+                <button class="btn-nav" onclick="abrirModalLogin()">Entrar</button>
+                <button class="btn-nav" onclick="irParaTela('tela-cadastro')">Cadastrar</button>
+            </div>
+        </header>
+
+        <main class="main-home">
+            <div class="logo-container">
+                <div class="logo-mock">
+                    <span class="sun">☀️</span>
+                    <span class="rainbow">🌈</span>
+                    <h1>ECO*<br><span class="kids-txt">KIDS</span></h1>
+                    <span class="hand">✋</span>
+                </div>
+            </div>
+            <p class="slogan">Ecoando sentimentos e palavras</p>
+        </main>
+
+        <div class="puzzle-decor decor-esq">🧩</div>
+        <div class="puzzle-decor decor-dir">🧩</div>
+
+        <div id="modal-login" class="modal-overlay">
+            <div class="modal-content">
+                <input type="email" placeholder="E-mail" class="input-eco">
+                <input type="password" placeholder="Senha" class="input-eco">
+                <button class="btn-submit btn-azul" onclick="irParaTela('tela-prancha')">Entrar</button>
+                <a href="#" class="link-modal">Esqueci minha senha</a>
+                <a href="#" class="link-modal link-verde" onclick="fecharModal(); irParaTela('tela-cadastro')">Criar conta</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="tela-cadastro" class="tela">
+        <div class="container-cadastro">
+            <h2>Criando Conta</h2>
+            <form id="form-cadastro" onsubmit="salvarCadastro(event)">
+                <input type="text" placeholder="Nome da criança" class="input-eco" required>
+                <input type="text" placeholder="Nome do responsável" class="input-eco" required>
+                <input type="email" placeholder="E-mail" class="input-eco" required>
+                <input type="password" placeholder="Senha" class="input-eco" required>
+                <input type="password" placeholder="Confirmar senha" class="input-eco" required>
+                <button type="submit" class="btn-submit btn-verde">Criar Conta</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="tela-avatar" class="tela">
+        <div class="container-avatar">
+            <h2>Escolha um Avatar</h2>
+            <div class="grid-avatars">
+                <div class="avatar-card" onclick="selecionarAvatar(this, 'Menina Cabelo Crespo')">👩🏾‍🦱</div>
+                <div class="avatar-card" onclick="selecionarAvatar(this, 'Menina Loira')">👧🏼</div>
+                <div class="avatar-card" onclick="selecionarAvatar(this, 'Menina Morena')">👧🏽</div>
+                <div class="avatar-card" onclick="selecionarAvatar(this, 'Menino Loirinho')">👦🏼</div>
+                <div class="avatar-card" onclick="selecionarAvatar(this, 'Menino Castanho')">👦🏽</div>
+                <div class="avatar-card" onclick="selecionarAvatar(this, 'Menino Negro')">👦🏾</div>
+            </div>
+            <button class="btn-submit btn-verde m-top" onclick="confirmarAvatar()">Pronto</button>
+        </div>
+    </section>
+
+    <section id="tela-prancha" class="tela">
+        <header class="navbar-prancha">
+            <div class="user-info">
+                <div id="avatar-usuario" class="avatar-mini">🧒</div>
+                <span id="boas-vindas">Olá, Nome da criança</span>
+            </div>
+        </header>
+
+        <main class="grid-prancha">
+            <div class="card-prancha laranja" onclick="falar('Alimentação. Quero comer.')">
+                <div class="icone-card">🍽️</div>
+                <span>Alimentação</span>
+            </div>
+            <div class="card-prancha azul" onclick="falar('Bebidas. Quero beber água ou suco.')">
+                <div class="icone-card">🥤</div>
+                <span>Bebidas</span>
+            </div>
+            <div class="card-prancha amarelo" onclick="falar('Diversão. Quero brincar.')">
+                <div class="icone-card">⭐</div>
+                <span>Diversão</span>
+            </div>
+            <div class="card-prancha rosa" onclick="falar('Emoções. Preciso de ajuda com o que estou sentindo.')">
+                <div class="icone-card">❤️</div>
+                <span>Emoções</span>
+            </div>
+            <div class="card-prancha roxo" onclick="falar('Higiene. Quero ir ao banheiro ou lavar as mãos.')">
+                <div class="icone-card">🧼</div>
+                <span>Higiene</span>
+            </div>
+        </main>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
